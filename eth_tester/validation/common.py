@@ -167,11 +167,16 @@ def validate_transaction_type(value):
         raise ValidationError(
             f"Transaction type must be hexadecimal or integer. Got {value}"
         )
-    if is_hexstr(value) and "0x" not in value:
+    if is_hexstr(value) and not value.lower().startswith("0x"):
         raise ValidationError(
             f"Transaction type string must be hex string. Got: {value}"
         )
-    type_int = int(value, 16) if is_hexstr(value) else int(value)
+    try:
+        type_int = int(value, 16) if is_hexstr(value) else int(value)
+    except ValueError as err:
+        raise ValidationError(
+            f"Transaction type string must be hex string. Got: {value}"
+        ) from err
     if type_int not in (0, 1, 2, 3, 4):
         raise ValidationError(f"Transaction type '{value}' not recognized.")
 

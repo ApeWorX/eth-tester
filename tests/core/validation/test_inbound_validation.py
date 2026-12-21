@@ -788,3 +788,10 @@ def test_validate_inbound_storage_slot_integer_value_at_limit(value, is_valid):
             DefaultValidator.validate_inbound_storage_slot(value)
     else:
         DefaultValidator.validate_inbound_storage_slot(value)
+
+
+def test_validate_transaction_type_empty_hex_raises_validation_error():
+    from eth_tester.validation.common import validate_transaction_type
+
+    with pytest.raises(ValidationError):
+        validate_transaction_type("0x")
